@@ -79,19 +79,19 @@ jobs:
       - uses: actions/checkout@v7
         name: Checkout Code
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: Download get-guilds.exe (Windows)
         with:
           name: get-guilds-windows-latest
           path: release-artifacts/
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: Download get.exe (Windows)
         with:
           name: get-windows-latest
           path: release-artifacts/
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: Download leave-all-guilds.exe (Windows)
         with:
           name: leave-all-guilds-windows-latest
@@ -103,19 +103,19 @@ jobs:
           mv release-artifacts/get.exe release-artifacts/get-Windows.exe
           mv release-artifacts/leave-all-guilds.exe release-artifacts/leave-all-guilds-Windows.exe
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: Download get-guilds (Linux)
         with:
           name: get-guilds-ubuntu-latest
           path: release-artifacts/
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: Download get (Linux)
         with:
           name: get-ubuntu-latest
           path: release-artifacts/
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: Download leave-all-guilds (Linux)
         with:
           name: leave-all-guilds-ubuntu-latest
@@ -126,19 +126,19 @@ jobs:
           mv release-artifacts/get release-artifacts/get-Linux
           mv release-artifacts/leave-all-guilds release-artifacts/leave-all-guilds-Linux
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: Download get-guilds (Mac)
         with:
           name: get-guilds-macos-latest
           path: release-artifacts/
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: Download get (Mac)
         with:
           name: get-macos-latest
           path: release-artifacts/
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         name: Download leave-all-guilds (Mac)
         with:
           name: leave-all-guilds-macos-latest
