@@ -1,6 +1,7 @@
 name: Deno Build
+
 permissions:
-  "contents": "write"
+  contents: "write"
 
 on:
   push:
@@ -14,7 +15,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: ["ubuntu-latest", "macos-latest", "windows-latest"]
+        os: ["ubuntu-latest", "windows-latest"]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -52,20 +53,20 @@ jobs:
         with:
           name: leave-all-guilds-${{ matrix.os }}
           path: leave-all-guilds.exe
-      - name: Upload get-guilds (Ubuntu and Mac)
-        if: startsWith(matrix.os, 'ubuntu') || startsWith(matrix.os, 'macos')
+      - name: Upload get-guilds (Ubuntu)
+        if: startsWith(matrix.os, 'ubuntu')
         uses: actions/upload-artifact@v7
         with:
           name: get-guilds-${{ matrix.os }}
           path: get-guilds
-      - name: Upload get (Ubuntu and Mac)
-        if: startsWith(matrix.os, 'ubuntu') || startsWith(matrix.os, 'macos')
+      - name: Upload get (Ubuntu)
+        if: startsWith(matrix.os, 'ubuntu')
         uses: actions/upload-artifact@v7
         with:
           name: get-${{ matrix.os }}
           path: get
-      - name: Upload leave-all-guilds (Ubuntu and Mac)
-        if: startsWith(matrix.os, 'ubuntu') || startsWith(matrix.os, 'macos')
+      - name: Upload leave-all-guilds (Ubuntu)
+        if: startsWith(matrix.os, 'ubuntu')
         uses: actions/upload-artifact@v7
         with:
           name: leave-all-guilds-${{ matrix.os }}
@@ -125,29 +126,6 @@ jobs:
           mv release-artifacts/get-guilds release-artifacts/get-guilds-Linux
           mv release-artifacts/get release-artifacts/get-Linux
           mv release-artifacts/leave-all-guilds release-artifacts/leave-all-guilds-Linux
-
-      - uses: actions/download-artifact@v8
-        name: Download get-guilds (Mac)
-        with:
-          name: get-guilds-macos-latest
-          path: release-artifacts/
-
-      - uses: actions/download-artifact@v8
-        name: Download get (Mac)
-        with:
-          name: get-macos-latest
-          path: release-artifacts/
-
-      - uses: actions/download-artifact@v8
-        name: Download leave-all-guilds (Mac)
-        with:
-          name: leave-all-guilds-macos-latest
-          path: release-artifacts/
-      - name: Rename Linux Binaries
-        run: |
-          mv release-artifacts/get-guilds release-artifacts/get-guilds-Mac
-          mv release-artifacts/get release-artifacts/get-Mac
-          mv release-artifacts/leave-all-guilds release-artifacts/leave-all-guilds-Mac
 
       - name: Create release
         uses: ncipollo/release-action@v1.21.0
