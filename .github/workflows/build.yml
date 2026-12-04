@@ -36,37 +36,37 @@ jobs:
           deno compile -EN leave-all-guilds.ts
       - name: Upload get-guilds.exe (Windows)
         if: startsWith(matrix.os, 'windows')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: get-guilds-${{ matrix.os }}
           path: get-guilds.exe
       - name: Upload get.exe (Windows)
         if: startsWith(matrix.os, 'windows')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: get-${{ matrix.os }}
           path: get.exe
       - name: Upload leave-all-guilds.exe (Windows)
         if: startsWith(matrix.os, 'windows')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: leave-all-guilds-${{ matrix.os }}
           path: leave-all-guilds.exe
       - name: Upload get-guilds (Ubuntu and Mac)
         if: startsWith(matrix.os, 'ubuntu') || startsWith(matrix.os, 'macos')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: get-guilds-${{ matrix.os }}
           path: get-guilds
       - name: Upload get (Ubuntu and Mac)
         if: startsWith(matrix.os, 'ubuntu') || startsWith(matrix.os, 'macos')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: get-${{ matrix.os }}
           path: get
       - name: Upload leave-all-guilds (Ubuntu and Mac)
         if: startsWith(matrix.os, 'ubuntu') || startsWith(matrix.os, 'macos')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: leave-all-guilds-${{ matrix.os }}
           path: leave-all-guilds
